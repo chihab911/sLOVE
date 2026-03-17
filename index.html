@@ -1,0 +1,94 @@
+here<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Soudjoud 💖</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+text-align:center;
+font-family:sans-serif;
+overflow:hidden;
+}
+
+#start{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:22px;
+}
+
+#content{
+display:none;
+padding-top:100px;
+}
+
+img{
+width:200px;
+height:200px;
+border-radius:50%;
+opacity:0;
+transform:scale(0.5);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:scale(1);
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+background:#ff4b7d;
+color:white;
+font-size:18px;
+border-radius:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="start" onclick="start()">
+Click to start 💖
+</div>
+
+<div id="content">
+<h1>Happy Birthday 💖</h1>
+<img src="soudjoud.jpg" id="photo">
+<p id="text"></p>
+<button onclick="show()">Continue</button>
+</div>
+
+<script>
+function start(){
+document.getElementById("start").style.display="none";
+document.getElementById("content").style.display="block";
+}
+
+function show(){
+document.getElementById("photo").classList.add("show");
+
+let msg="Soudjoud... you are my happiness 💖";
+let i=0;
+
+let interval=setInterval(()=>{
+document.getElementById("text").innerHTML+=msg[i];
+i++;
+if(i>=msg.length) clearInterval(interval);
+},50);
+}
+</script>
+
+</body>
+</html>
